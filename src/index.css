@@ -1,0 +1,151 @@
+/* index.css — Rick & Morty App */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  background-color: #1a1a2e;
+  color: #e0e0e0;
+  font-family: "Segoe UI", sans-serif;
+  min-height: 100vh;
+}
+
+#root {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+/* Header */
+.app-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.app-header h1 {
+  font-size: 2.5rem;
+  color: #00b4d8;
+  margin-bottom: 0.5rem;
+}
+
+.app-header p {
+  color: #a0a0b0;
+  font-size: 1rem;
+}
+
+/* Search */
+.search-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.search-container input {
+  width: 100%;
+  max-width: 500px;
+  padding: 0.75rem 1rem;
+  border: 1px solid #00b4d8;
+  border-radius: 8px;
+  background-color: #16213e;
+  color: #e0e0e0;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.search-container input:focus {
+  border-color: #90e0ef;
+}
+
+/* Estado: loading y error */
+.status-message {
+  text-align: center;
+  font-size: 1.1rem;
+  padding: 2rem;
+  color: #a0a0b0;
+}
+
+.status-message.error {
+  color: #e06c75;
+}
+
+/* Grid de personajes */
+.characters-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+@media (min-width: 600px) {
+  .characters-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .characters-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Card */
+.character-card {
+  background-color: #16213e;
+  border: 1px solid #0f3460;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.2s;
+}
+
+.character-card:hover {
+  transform: translateY(-4px);
+}
+
+.character-card img {
+  width: 100%;
+  display: block;
+}
+
+.character-card .card-info {
+  padding: 0.75rem;
+}
+
+.character-card h3 {
+  font-size: 0.95rem;
+  color: #e0e0e0;
+  margin-bottom: 0.25rem;
+}
+
+.character-card p {
+  font-size: 0.8rem;
+  color: #a0a0b0;
+}
+
+/* Badge de estado */
+.status-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 20px;
+  margin-top: 0.25rem;
+  font-weight: 500;
+}
+
+.status-badge.alive {
+  background-color: #1a472a;
+  color: #6fcf97;
+}
+.status-badge.dead {
+  background-color: #4a1a1a;
+  color: #eb5757;
+}
+.status-badge.unknown {
+  background-color: #2a2a2a;
+  color: #a0a0b0;
+}
